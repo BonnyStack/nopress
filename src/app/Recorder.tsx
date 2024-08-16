@@ -57,7 +57,7 @@ const Recorder: React.FC = () => {
           display: 'inline-block',
           width: '50px',
           height: '50px',
-          backgroundImage: `url(${isRecording ? '/public/Images/stop-icon.svg' : '/public/Images/microphone-icon.svg'})`,
+          backgroundImage: `url(${isRecording ? '/Images/stop-icon.svg' : '/Images/microphone-icon.svg'})`,
           backgroundSize: 'contain',
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center',
