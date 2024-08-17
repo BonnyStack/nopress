@@ -12,17 +12,22 @@ const Recorder: React.FC = () => {
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const startRecording = () => {
-    recorder.start().then(() => {
-      setIsRecording(true);
-      setTimeLeft(10);
-      if (countdownRef.current) {
-        countdownRef.current.style.width = '100%';
-        countdownRef.current.style.backgroundColor = 'red'; // Cambia colore a rosso quando inizia la registrazione
-      }
-      intervalRef.current = setInterval(() => {
-        setTimeLeft((prev) => prev - 1);
-      }, 1000);
-    }).catch((e: any) => console.error(e));
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(() => {
+      recorder.start().then(() => {
+        setIsRecording(true);
+        setTimeLeft(10);
+        if (countdownRef.current) {
+          countdownRef.current.style.width = '100%';
+          countdownRef.current.style.backgroundColor = 'red'; // Cambia colore a rosso quando inizia la registrazione
+        }
+        intervalRef.current = setInterval(() => {
+          setTimeLeft((prev) => prev - 1);
+        }, 1000);
+      }).catch((e: any) => console.error(e));
+    }).catch((e: any) => {
+      console.error("Permesso per il microfono non concesso: ", e);
+      alert("Permesso per il microfono non concesso. Abilita i permessi per registrare.");
+    });
   };
 
   const stopRecording = () => {
@@ -109,6 +114,7 @@ const Recorder: React.FC = () => {
 }
 
 export default Recorder;
+
 
 
 
